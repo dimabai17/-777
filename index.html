@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гиляна | Курсы татарского языка</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые настройки и переменные */
+        :root {
+            --black: #0a0a0e;
+            --dark-bg: #130f1c;
+            --orange: #ff7e5f;
+            --purple: #764ba2;
+            --gradient: linear-gradient(135deg, var(--orange), var(--purple));
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка */
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Навигация (Sticky) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 14, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 126, 95, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--orange);
+        }
+
+        /* Общие стили секций */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+        }
+
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Кнопка с градиентом */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--gradient);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 126, 95, 0.4);
+        }
+
+        /* Главный экран (Hero) */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 14, 0.8), rgba(19, 15, 28, 0.9)), 
+                        url('https://images.unsplash.com/photo-1541628951107-a9af5346a3e4?q=80&w=2074&auto=format&fit=crop') center/cover no-repeat;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* О компании */
+        #about {
+            background-color: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--orange);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        /* Курсы / Направления */
+        #courses {
+            background-color: var(--black);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--dark-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .course-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(118, 75, 162, 0.2);
+        }
+
+        .course-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Контакты */
+        #contact {
+            background: var(--dark-bg);
+            position: relative;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: rgba(10, 10, 14, 0.6);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(118, 75, 162, 0.3);
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--orange);
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+        }
+
+        .info-item h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .info-item p {
+            color: var(--text-muted);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            background: linear-gradient(rgba(19, 15, 28, 0.8), rgba(19, 15, 28, 0.8)), 
+                        url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop') center/cover;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--purple);
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--black);
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 126, 95, 0.2);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Адаптивность (Mobile) */
+        @media (max-width: 900px) {
+            #about {
+                flex-direction: column;
+            }
+            .about-image::before {
+                display: none; /* Убираем рамку на мобильных для аккуратности */
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            section {
+                padding: 70px 5%;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="logo">Гиляна</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#courses">Направления</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Открой красоту <br><span>татарского языка</span></h1>
+            <p>Специализированные курсы «Гиляна». Современные методики, глубокое погружение в культуру и индивидуальный подход для любого уровня подготовки.</p>
+            <a href="#courses" class="btn">Начать обучение</a>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about">
+        <div class="about-text">
+            <h2>Наша <span>История</span></h2>
+            <p>Школа «Гиляна» была основана группой энтузиастов и филологов, объединенных одной целью — сделать изучение татарского языка доступным, современным и увлекательным.</p>
+            <p>Мы отошли от скучных академических учебников. Наша философия строится на живом общении, изучении богатой истории нашего народа и использовании интерактивных методов. Независимо от того, начинаете ли вы с нуля или хотите улучшить свои знания, «Гиляна» станет вашим проводником в мир татарской культуры.</p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1973&auto=format&fit=crop" alt="Обучение татарскому языку">
+        </div>
+    </section>
+
+    <!-- Направления (Курсы) -->
+    <section id="courses">
+        <h2 class="section-title">Наши <span>Направления</span></h2>
+        <div class="courses-grid">
+            
+            <!-- Карточка 1 -->
+            <div class="course-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?q=80&w=2070&auto=format&fit=crop" alt="Разговорный интенсив">
+                </div>
+                <div class="card-content">
+                    <h3>Разговорный интенсив</h3>
+                    <p>Преодолейте языковой барьер всего за 2 месяца. Фокус на живое общение, диалоги из реальной жизни и постановку правильного произношения.</p>
+                    <a href="#contact" class="btn" style="padding: 10px 20px; font-size: 12px;">Записаться</a>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="course-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1599939571322-792a326cbcfd?q=80&w=2070&auto=format&fit=crop" alt="Культура и Традиции">
+                </div>
+                <div class="card-content">
+                    <h3>Культура и Традиции</h3>
+                    <p>Изучайте язык через призму литературы, музыки, национальной кухни и праздников. Идеально для тех, кто хочет познать душу народа.</p>
+                    <a href="#contact" class="btn" style="padding: 10px 20px; font-size: 12px;">Записаться</a>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="course-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" alt="Бизнес-татарский">
+                </div>
+                <div class="card-content">
+                    <h3>Бизнес-татарский</h3>
+                    <p>Специализированный курс для делового общения. Деловая переписка, переговоры и профессиональная терминология для вашего бизнеса.</p>
+                    <a href="#contact" class="btn" style="padding: 10px 20px; font-size: 12px;">Записаться</a>
+                </div>
+            </div>
+
+            <!-- Карточка 4 -->
+            <div class="course-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=2070&auto=format&fit=crop" alt="Для детей и школьников">
+                </div>
+                <div class="card-content">
+                    <h3>Для школьников</h3>
+                    <p>Интерактивные уроки, подготовка к школьным экзаменам и олимпиадам в игровой форме. Прививаем любовь к родному языку с детства.</p>
+                    <a href="#contact" class="btn" style="padding: 10px 20px; font-size: 12px;">Записаться</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <h2 class="section-title">Наши <span>Контакты</span></h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Свяжитесь с нами</h3>
+                
+                <div class="info-item">
+                    <h4>Местоположение:</h4>
+                    <p>г. Казань, ул. Баумана, д. 42, офис 305</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4>Часы работы:</h4>
+                    <p>Пн - Пт: 09:00 - 20:00</p>
+                    <p>Сб - Вс: 10:00 - 16:00</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4>Телефон & Email:</h4>
+                    <p>+7 (999) 123-45-67</p>
+                    <p>hello@gilyana-lang.ru</p>
+                </div>
+
+                <button class="btn" style="margin-top: 20px;">Заказать звонок</button>
+            </div>
+            
+            <div class="map-placeholder">
+                <h3 style="color: #fff; text-transform: uppercase; letter-spacing: 2px;">Мы на карте Казани</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2023-2024 Курсы татарского языка «Гиляна». Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
